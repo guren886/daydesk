@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data.json
+data.corrupt-*.json
+undo_log.json
+daily_report.html
+*.tmp
+build/
+dist/
+*.spec
+daydesk.log
+daydesk-error.log

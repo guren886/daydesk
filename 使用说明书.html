@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DayDesk 今日桌面：完整使用说明书</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e6edf3;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.75}
+main{max-width:920px;margin:0 auto;padding:28px 20px 64px}h1{font-size:34px;line-height:1.25;margin:8px 0 18px}h2{font-size:25px;margin:42px 0 14px;padding-top:18px;border-top:1px solid #30363d;color:#79c0ff}h3{font-size:20px;margin:28px 0 10px;color:#a5d6ff}p,li{font-size:16px}blockquote{margin:18px 0;padding:14px 18px;background:#161b22;border-left:4px solid #2f81f7;border-radius:8px}code{background:#21262d;padding:2px 6px;border-radius:6px;font-family:Consolas,monospace}pre{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px;overflow:auto}pre code{background:none;padding:0}.table-wrap{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid #30363d;padding:10px 12px;text-align:left;vertical-align:top}th{background:#161b22}a{color:#58a6ff}hr{border:0;border-top:1px solid #30363d;margin:28px 0}strong{color:#fff}@media(max-width:640px){main{padding:20px 14px 48px}h1{font-size:28px}h2{font-size:22px}}
+</style></head><body><main><h1>DayDesk 今日桌面：完整使用说明书</h1>
+<blockquote>一句话：给普通 Windows 用户用的每日电脑助手。文件整理、待办专注、剪贴板文本、电脑维护、快捷启动和简单备份，都在一个窗口里。</blockquote>
+<hr>
+<h2>1. 为什么按“大部分人”重新做</h2>
+<p>大多数人每天用电脑，真正反复遇到的是这些事：</p>
+<div class="table-wrap"><table><thead><tr><th>日常问题</th><th>DayDesk 对应功能</th></tr></thead><tbody>
+<tr><td>下载文件夹和桌面越来越乱</td><td>文件扫描、分类整理、批量重命名</td></tr>
+<tr><td>C 盘快满了，不知道什么占空间</td><td>空间统计、大文件、重复文件</td></tr>
+<tr><td>待办和提醒记不住</td><td>今日待办、定时提醒、随手记</td></tr>
+<tr><td>工作学习容易分心</td><td>专注计时</td></tr>
+<tr><td>复制来的文字格式很乱</td><td>去空行、删重复行、合并一行</td></tr>
+<tr><td>临时要强密码</td><td>本地生成强密码</td></tr>
+<tr><td>开机慢、启动项太多</td><td>启动项只读列表</td></tr>
+<tr><td>常用文件夹和网址难找</td><td>快捷启动</td></tr>
+<tr><td>重要文件怕丢</td><td>增量备份预览和复制</td></tr>
+</tbody></table></div>
+<p>所以新版去掉了个人定制内容，不绑定某台电脑、某个考试、某个 AI 软件或某类硬件。学生、上班族、家里用电脑的人都能直接理解。</p>
+<p>GitHub 上已经有不少 Windows 工具箱和桌面整理工具，DayDesk 的定位不是“功能最多”，而是：</p>
+<ul>
+<li>只做高频日常事；</li>
+<li>不用账号；</li>
+<li>不上传数据；</li>
+<li>不自动删除文件；</li>
+<li>不擅自修改系统设置；</li>
+<li>操作前先预览，做错能撤销。</li>
+</ul>
+<hr>
+<h2>2. 文件清单</h2>
+<div class="table-wrap"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>run.bat</code></td><td>Windows 双击启动</td></tr>
+<tr><td><code>daydesk.py</code></td><td>主程序</td></tr>
+<tr><td><code>README.md</code></td><td>项目简介</td></tr>
+<tr><td><code>使用说明书.md</code> / <code>使用说明书.html</code></td><td>完整说明</td></tr>
+<tr><td><code>CHANGELOG.md</code></td><td>版本更新记录</td></tr>
+<tr><td><code>test_core.py</code></td><td>核心功能测试</td></tr>
+<tr><td><code>.gitignore</code></td><td>发布时忽略个人数据</td></tr>
+</tbody></table></div>
+<p>第一次运行后自动生成：</p>
+<div class="table-wrap"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>data.json</code></td><td>待办、提醒、笔记、快捷方式和配置</td></tr>
+<tr><td><code>undo_log.json</code></td><td>文件整理/重命名撤销记录</td></tr>
+<tr><td><code>daily_report.html</code></td><td>每日简报</td></tr>
+</tbody></table></div>
+<hr>
+<h2>3. 两个版本怎么选</h2>
+<div class="table-wrap"><table><thead><tr><th>版本</th><th>适合谁</th><th>打开方式</th></tr></thead><tbody>
+<tr><td>免安装版</td><td>大部分普通用户</td><td>打开 <code>免安装版</code> 文件夹，双击 <code>DayDesk-免安装版.bat</code></td></tr>
+<tr><td>Python 版</td><td>想改代码、打包 exe、继续开发的人</td><td>双击 <code>run.bat</code>，或用 <code>build_exe.bat</code> 打包</td></tr>
+</tbody></table></div>
+<p>免安装版用 Windows 自带 PowerShell + WinForms，不需要 Python，不需要 PyInstaller。两个版本功能接近，数据文件分开保存，避免互相覆盖。</p>
+<h3>Python 版安装和打开</h3>
+<ol>
+<li>安装 Python：<a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></li>
+<li>安装时勾选 <strong>Add python.exe to PATH</strong>。</li>
+<li>把项目解压到固定文件夹，例如 <code>D:\DayDesk</code>。</li>
+<li>双击 <code>run.bat</code>。</li>
+</ol>
+<p>不需要 <code>pip install</code> 任何包。不要直接在压缩包预览里运行，也不要放在没有写入权限的目录里。</p>
+<p>打开后有 7 个页签。按 <code>Ctrl+K</code> 可以快速搜索功能，<code>Ctrl+1</code> 到 <code>Ctrl+7</code> 切换页签：</p>
+<ul>
+<li>今日概览</li>
+<li>文件整理</li>
+<li>待办专注</li>
+<li>剪贴板与文本</li>
+<li>电脑维护</li>
+<li>快捷启动与备份</li>
+<li>设置与数据</li>
+</ul>
+<hr>
+<h2>4. 每天怎么用</h2>
+<h3>早上打开电脑：1 分钟</h3>
+<ol>
+<li>看“今日概览”；</li>
+<li>确认系统盘剩余空间；</li>
+<li>看下载文件夹和桌面堆了多少；</li>
+<li>看今天待办和提醒。</li>
+</ol>
+<h3>下载东西后：1 分钟</h3>
+<ol>
+<li>进“文件整理”；</li>
+<li>点“扫描”；</li>
+<li>点“整理预览”；</li>
+<li>确认后点“确认整理”；</li>
+<li>整理错了点“撤销上一步”。</li>
+</ol>
+<h3>工作学习时</h3>
+<ol>
+<li>在“待办专注”写下今天要做的事；</li>
+<li>设一个提醒；</li>
+<li>开始 25 分钟专注；</li>
+<li>临时想法写进随手记。</li>
+</ol>
+<h3>晚上关机前</h3>
+<ol>
+<li>看待办完成情况；</li>
+<li>整理下载文件夹；</li>
+<li>重要文件做一次备份预览；</li>
+<li>需要时生成每日简报；</li>
+<li>下载大文件时可设置定时关机。</li>
+</ol>
+<hr>
+<h2>5. 今日概览</h2>
+<p>显示：</p>
+<ul>
+<li>系统、CPU、内存、系统盘、显卡；</li>
+<li>下载文件夹文件数量、分类和大文件；</li>
+<li>桌面文件数量和总大小；</li>
+<li>今日待办、提醒和专注分钟。</li>
+</ul>
+<p>按钮：</p>
+<div class="table-wrap"><table><thead><tr><th>按钮</th><th>作用</th></tr></thead><tbody>
+<tr><td>刷新概览</td><td>重新读取全部状态</td></tr>
+<tr><td>打开下载文件夹</td><td>直接打开下载目录</td></tr>
+<tr><td>打开桌面文件夹</td><td>直接打开桌面目录</td></tr>
+<tr><td>生成每日简报</td><td>生成本地 HTML 简报并打开</td></tr>
+</tbody></table></div>
+<p>原理：用 Python 标准库读取系统和磁盘信息；Windows 内存用系统接口读取；NVIDIA 显卡通过 <code>nvidia-smi</code> 读取。没检测到 <code>nvidia-smi</code> 不代表没有显卡。</p>
+<hr>
+<h2>6. 文件整理</h2>
+<h3>扫描</h3>
+<ol>
+<li>选择文件夹，默认是下载文件夹；</li>
+<li>需要连子文件夹一起看时，勾选“扫描时包含子文件夹”；</li>
+<li>点“扫描”。</li>
+</ol>
+<p>结果包括文件数量、总大小、分类统计和最大的文件。</p>
+<h3>找重复文件</h3>
+<p>点“找重复文件”后，程序在后台运行并显示进度，可以取消。</p>
+<p>原理：</p>
+<ol>
+<li>先按文件大小分组；</li>
+<li>大小相同的文件再计算 SHA-256 指纹；</li>
+<li>大小和指纹都相同，才判定内容重复；</li>
+<li>只列出来，不自动删除。</li>
+</ol>
+<h3>按类型整理</h3>
+<p>点“整理预览”先看计划，确认后点“确认整理”。文件会移动到当前文件夹下的 <code>_DayDesk整理</code>：</p>
+<pre><code>_DayDesk整理
+├─ 视频
+├─ 图片
+├─ 文档
+├─ 音频
+├─ 压缩包
+├─ 安装包
+├─ 代码
+└─ 其他</code></pre>
+<p>正在下载的 <code>.part</code>、<code>.crdownload</code> 等半成品会自动跳过。同名文件不会覆盖，会自动加序号。</p>
+<h3>批量重命名</h3>
+<p>适合照片、截图、素材等文件：</p>
+<ol>
+<li>填前缀，例如“旅行”；</li>
+<li>需要时勾选“加日期”；</li>
+<li>点“重命名预览”；</li>
+<li>确认后点“确认重命名”。</li>
+</ol>
+<p>结果类似：</p>
+<pre><code>20261226_旅行_001.jpg
+20261226_旅行_002.jpg
+20261226_旅行_003.jpg</code></pre>
+<p>整理和重命名共用撤销记录，最近 20 次都可以连续撤销。</p>
+<p>整理方式可选：按类型、按月份、按类型+月份。还可以按文件名搜索、查看 90 天旧文件、查看空文件夹；找到重复文件后可导出文本报告。旧文件和空文件夹只列出来，不自动删除。</p>
+<hr>
+<h2>7. 待办专注</h2>
+<h3>专注计时</h3>
+<ul>
+<li>可设 5–120 分钟；</li>
+<li>开始、暂停、重置；</li>
+<li>时间到弹窗提醒；</li>
+<li>自动记录今日专注分钟。</li>
+</ul>
+<p>原理：用单调时钟计算截止时间，暂停和界面刷新不会让计时越走越偏。</p>
+<h3>待办</h3>
+<ul>
+<li>输入后点“加待办”；</li>
+<li>可设高/中/低优先级和截止日期（例如 <code>2026-12-31</code>）；</li>
+<li>可按全部、未完成、已逾期、高优先级、已完成筛选；</li>
+<li>双击任务切换完成状态；</li>
+<li>选中后可编辑、保存修改或删除；</li>
+<li>跨天自动恢复未完成，也可手动重置。</li>
+</ul>
+<h3>提醒</h3>
+<p>时间格式是 <code>14:30</code>。可选每天、工作日、只提醒一次。程序开着时到点弹窗，可以点“10分钟后再提醒”。关掉程序后提醒不会触发，这是当前限制。</p>
+<h3>随手记</h3>
+<p>写完点“保存随手记”，或切换到其他页签时自动保存。内容只存在本机 <code>data.json</code>。</p>
+<hr>
+<h2>8. 剪贴板与文本</h2>
+<p>操作顺序：</p>
+<ol>
+<li>点“读取剪贴板”，或手动粘贴文字；</li>
+<li>点需要的处理按钮；</li>
+<li>在结果框确认；</li>
+<li>点“复制结果”。</li>
+</ol>
+<p>功能包括：</p>
+<ul>
+<li>去空行和首尾空格；</li>
+<li>删除重复行；</li>
+<li>合并成一行；</li>
+<li>转大写/小写；</li>
+<li>格式化 JSON；</li>
+<li>提取链接、清理链接跟踪参数；</li>
+<li>提取邮箱和手机号；</li>
+<li>统计字数；</li>
+<li>生成 8–64 位强密码。</li>
+</ul>
+<p>剪贴板记录默认只保留本次运行期间读取过的文字。需要长期保存时，在“设置与数据”里开启；记录可搜索、置顶和清空。默认关闭更保护隐私。</p>
+<p>强密码用 Python 的 <code>secrets</code> 安全随机数生成，并保证包含大小写字母、数字和符号。密码只显示在本地，不上传。</p>
+<hr>
+<h2>9. 电脑维护</h2>
+<p>这一页的原则是：<strong>只检查，不乱改。</strong></p>
+<h3>看哪里占空间</h3>
+<p>统计下载、桌面、文档、图片和临时文件夹的大小，只统计不删除。真正清理临时文件时，点“打开 Windows 存储设置”，用 Windows 官方功能处理。</p>
+<h3>看所有磁盘、占用内存的程序和已安装软件</h3>
+<p>“看所有磁盘”显示每个磁盘的剩余空间；“看占用内存的程序”只读列出内存占用较高的进程；“看已安装软件”只读列出软件和版本。DayDesk 不在这里结束进程或卸载软件，避免误操作。</p>
+<h3>看开机启动项</h3>
+<p>只读列出注册表和启动文件夹里的启动项。DayDesk 不在这里禁用它们，避免误删。需要关闭时：</p>
+<ol>
+<li>按 <code>Ctrl + Shift + Esc</code>；</li>
+<li>打开任务管理器；</li>
+<li>进入“启动应用”；</li>
+<li>只禁用你认识且不需要开机启动的程序。</li>
+</ol>
+<h3>网络检查</h3>
+<p>显示电脑名和本机 IPv4。网络不通时可以 Ping <code>223.5.5.5</code> 或路由器地址。Ping 只发送测试包，不修改网络设置。</p>
+<h3>定时关机/重启</h3>
+<p>填分钟数，确认后调用 Windows 自带 <code>shutdown</code> 命令。点“取消定时关机”可以取消。设置前请保存正在编辑的文件。</p>
+<hr>
+<h2>10. 快捷启动与备份</h2>
+<h3>快捷启动</h3>
+<p>可以添加：</p>
+<ul>
+<li>常用文件夹；</li>
+<li>程序 exe；</li>
+<li>网址。</li>
+</ul>
+<p>双击列表项即可打开。删除快捷方式只删列表记录，不删除原文件。</p>
+<h3>简单备份</h3>
+<ol>
+<li>选要备份的文件夹；</li>
+<li>选备份位置，最好是移动硬盘或另一个磁盘；</li>
+<li>点“备份预览”；</li>
+<li>确认后点“确认备份”。</li>
+</ol>
+<p>原理：比较源文件和备份文件的大小、修改时间，只复制新增或改过的文件。不会删除备份里的旧文件。备份目录如果在源目录里面，程序会自动跳过，避免把备份再备份一遍。</p>
+<p>备份后会显示上次备份时间。可以点“检查备份”核对缺少或大小不同的文件，也可以点“从备份恢复”把缺少或较新的文件复制回来。恢复前会确认，不删除现有文件。</p>
+<p>这适合日常文档备份，不替代专业备份软件，也不做版本历史和加密。</p>
+<hr>
+<h2>11. 设置与数据</h2>
+<ul>
+<li>字体大小：9–16，保存后重启生效；</li>
+<li>剪贴板长期保存：默认关闭，开启后记录保存在本机；</li>
+<li>导出全部数据：换电脑或重装前先导出；</li>
+<li>导入数据：会替换当前待办、提醒、笔记和快捷方式，导入前先确认；</li>
+<li>打开数据文件夹：查看 <code>data.json</code> 所在位置；</li>
+<li>快捷键：<code>Ctrl+K</code> 快速找功能，<code>Ctrl+1</code> 到 <code>Ctrl+7</code> 切换页签；</li>
+<li>窗口大小会自动记住，下次打开保持上次尺寸。</li>
+</ul>
+<hr>
+<h2>12. 命令行用法</h2>
+<pre><code>py daydesk.py snapshot
+py daydesk.py scan D:\Downloads
+py daydesk.py duplicates D:\Downloads --recursive
+py daydesk.py organize D:\Downloads
+py daydesk.py organize D:\Downloads --apply
+py daydesk.py rename D:\Photos --prefix 旅行 --date
+py daydesk.py backup D:\Documents E:\Backup\Documents
+py daydesk.py undo
+py daydesk.py report</code></pre>
+<p><code>organize</code> 默认只预览，加 <code>--apply</code> 才移动。<code>rename</code> 和 <code>backup</code> 命令行目前只预览，真正执行在界面里确认。</p>
+<hr>
+<h2>13. 安全和隐私</h2>
+<ul>
+<li>不用账号，不联网上传；</li>
+<li>待办、提醒、笔记、快捷方式只存在本机 <code>data.json</code>；</li>
+<li>不保存密码，生成的强密码只显示一次；</li>
+<li>不自动删除重复文件；</li>
+<li>整理和重命名先预览、确认后执行、可撤销；</li>
+<li>启动项只读，不改注册表；</li>
+<li>清理只统计，真正清理走 Windows 官方存储设置；</li>
+<li>备份只复制，不删除旧备份。</li>
+</ul>
+<p>发布到 GitHub 前不要上传 <code>data.json</code>、<code>undo_log.json</code>、<code>daily_report.html</code>。项目已经带 <code>.gitignore</code>，会默认忽略这些文件。</p>
+<hr>
+<h2>14. 常见问题</h2>
+<h3>双击没反应</h3>
+<p>大概率没装 Python，或安装时没勾选 <strong>Add python.exe to PATH</strong>。重新安装并勾选。</p>
+<h3>找重复文件很慢</h3>
+<p>重复判断要计算文件指纹，视频和安装包越大越慢。现在是后台运行，可以取消。先扫描大文件，再决定要不要找重复。</p>
+<h3>整理后文件不见了</h3>
+<p>看当前文件夹下的 <code>_DayDesk整理</code>。还找不到就点“撤销上一步”。</p>
+<h3>提醒没弹</h3>
+<p>确认程序还开着、时间格式是 <code>14:30</code>、电脑时间正确。关掉程序后提醒不会触发。</p>
+<h3>定时关机想取消</h3>
+<p>进“电脑维护”，点“取消定时关机”。</p>
+<h3>备份预览显示很多文件</h3>
+<p>第一次备份本来就要复制全部文件。以后只复制新增和改过的。备份位置最好选移动硬盘或另一个磁盘，不要只放在同一个硬盘的另一个文件夹里。</p>
+<hr>
+<h2>15. 已知限制</h2>
+<ol>
+<li>需要安装 Python，还没有打包 exe；</li>
+<li>Windows 界面需要在真实 Windows 电脑上继续测试；</li>
+<li>提醒只在程序开着时有效；</li>
+<li>剪贴板长期保存默认关闭，需要手动开启；</li>
+<li>没有系统托盘、开机自启和全局快捷键；</li>
+<li>备份没有版本历史、加密和自动定时；</li>
+<li>文本工具不处理 PDF、图片 OCR 等复杂格式；</li>
+<li>启动项只能查看，不能在 DayDesk 里直接禁用。</li>
+</ol>
+<hr>
+<h2>16. 发布前检查</h2>
+<ul>
+<li>[ ] 在真实 Windows 10/11 上打开，逐个页签点一遍；</li>
+<li>[ ] 截图时避开真实文件名、路径和待办内容；</li>
+<li>[ ] 确认仓库里没有 <code>data.json</code> 等个人数据；</li>
+<li>[ ] 选择许可证，例如 MIT；</li>
+<li>[ ] README 第一屏放截图、功能表和运行方法；</li>
+<li>[ ] 仓库名建议：<code>daydesk</code>；</li>
+<li>[ ] 简介建议：<code>A local-first daily PC assistant for Windows: file organizer, todos, focus timer, clipboard text tools, maintenance checks, shortcuts and simple backup.</code></li>
+<li>[ ] Topics 建议：<code>windows</code>、<code>python</code>、<code>productivity</code>、<code>file-organizer</code>、<code>todo</code>、<code>pomodoro</code>、<code>clipboard</code>、<code>backup</code>。</li>
+</ul>
+<p>打包 exe：在 Windows 上先运行 <code>py -m pip install pyinstaller</code>，再双击 <code>build_exe.bat</code>，生成 <code>dist\DayDesk.exe</code>。项目已带图标 <code>assets/icon.ico</code>。大部分普通用户不会装 Python，发布时最好同时提供 exe。</p></main></body></html>
