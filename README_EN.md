@@ -28,3 +28,7 @@ First launch follows your Windows language: Chinese systems start in Chinese, ot
 ## Privacy
 
 Data stays in a local `data.json` next to the app. DayDesk does not upload data, does not delete files automatically, and does not change system settings on its own. File organizing always previews first and can be undone.
+
+## License
+
+Noncommercial use only. Personal use, modification, and sharing are free; commercial use or selling requires permission. See [LICENSE](LICENSE).

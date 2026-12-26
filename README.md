@@ -75,4 +75,4 @@ py daydesk.py report
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)。
+非商业许可：个人可免费使用、修改和分享，**未经许可不得商用或出售**，见 [LICENSE](LICENSE)。
